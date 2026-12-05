@@ -152,4 +152,4 @@ GitHub: [@trishahingu](https://github.com/trishahingu)
 
 ---
 
-⭐ If you find RepoReady useful, consider giving the repository a star!
+⭐ If you find RepoReady useful, consider giving the repository a star!!
