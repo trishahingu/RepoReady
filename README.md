@@ -56,7 +56,7 @@ Analyze another repository:
 repoready "path/to/repository"
 ```
 
-Export a JSON report:
+Export a JSON report: 
 
 ```bash
 repoready . --json report.json
