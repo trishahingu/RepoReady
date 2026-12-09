@@ -1,9 +1,7 @@
-﻿def calculate_health_score(scan_results: dict) -> dict:
+
+def calculate_health_score(scan_results: dict) -> dict:
     """
     Calculate repository health score out of 100.
-
-    A tests directory receives credit only when it contains
-    actual Python test files.
     """
 
     total_checks = len(scan_results)
@@ -16,16 +14,10 @@
             "missing": 0,
         }
 
-    found = 0
-
-    for name, item in scan_results.items():
-        if name == "tests/" and "has_test_files" in item:
-            is_healthy = item["has_test_files"]
-        else:
-            is_healthy = item["exists"]
-
-        if is_healthy:
-            found += 1
+    found = sum(
+        1 for item in scan_results.values()
+        if item["exists"]
+    )
 
     missing = total_checks - found
     score = round((found / total_checks) * 100)
