@@ -56,6 +56,16 @@ Analyze another repository:
 repoready "path/to/repository"
 ```
 
+Use `--quiet` to print only the numeric health score (0–100), or `--verbose`
+to see each checked path and the Python test file count before the full report.
+The modes are mutually exclusive. Both allow exports; quiet mode hides save
+confirmations but still reports errors on stderr.
+
+```bash
+repoready . --quiet --json report.json
+repoready . --verbose
+```
+
 Export a JSON report: 
 
 ```bash
