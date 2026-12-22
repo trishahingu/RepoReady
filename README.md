@@ -118,17 +118,33 @@ Enter your repository's local path and click **Analyze Repository**.
 
 ## 🔍 What Does RepoReady Check?
 
-| Check | Purpose |
-|---|---|
-| README.md | Project documentation |
-| LICENSE | Open-source license |
-| CONTRIBUTING.md | Contribution guidelines |
-| CODE_OF_CONDUCT.md | Community standards |
-| .gitignore | Git ignore configuration |
-| pyproject.toml | Project configuration |
-| tests/ | Automated test directory |
+| Check | Purpose | Default weight |
+|---|---|---:|
+| README.md | Project documentation | 20 |
+| LICENSE | Open-source license | 15 |
+| CONTRIBUTING.md | Contribution guidelines | 10 |
+| CODE_OF_CONDUCT.md | Community standards | 10 |
+| .gitignore | Git ignore configuration | 5 |
+| pyproject.toml | Project configuration | 15 |
+| tests/ | Directory containing Python tests | 25 |
 
-RepoReady calculates a basic readiness score based on the presence of these checks. It is an initial assessment, not a complete evaluation of repository quality.
+The score is 100 × satisfied weight ÷ total weight, rounded to the nearest
+integer. Missing checks add to the total but earn no credit; a `tests/`
+directory only earns credit if the scanner finds Python test files. An empty
+result gives 0 and grade `N/A`. The reported found and missing counts are
+unweighted.
+
+The CLI and dashboard use the defaults above. When calling the Python
+function, supply a mapping to override selected weights:
+
+```python
+health = calculate_health_score(scan_results, weights={"README.md": 30})
+```
+
+Weights must be positive finite numbers; absent or invalid overrides fall
+back to the default (1 for an unlisted check). Only checks in `scan_results`
+enter the calculation. This is a readiness indicator, not a complete
+evaluation of repository quality.
 
 ## 🧪 Run Tests
 
